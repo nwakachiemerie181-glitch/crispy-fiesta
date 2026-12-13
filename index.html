@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobias Communication</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            background:
+                linear-gradient(rgba(4, 10, 24, 0.78), rgba(4, 10, 24, 0.78)),
+                url("iphone-17-pro-max.png") center 35% / cover fixed;
+            color: #f8fafc;
+        }
+
+        main {
+            width: min(900px, calc(100% - 32px));
+            margin: 48px auto;
+            text-align: center;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 58px 32px 46px;
+            border: 1px solid rgba(96, 165, 250, 0.24);
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 64, 175, 0.82));
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            color: #ffffff;
+            font-size: clamp(2.25rem, 7vw, 4.75rem);
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        p {
+            max-width: 620px;
+            margin: 0 auto;
+            color: #dbeafe;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            line-height: 1.6;
+        }
+
+        .brand-logos {
+            margin: 28px auto 8px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .brand {
+            min-width: 118px;
+            height: 56px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        .brand img {
+            display: block;
+            width: auto;
+            max-width: 148px;
+            height: 34px;
+            object-fit: contain;
+        }
+
+        .brand.apple img {
+            height: 36px;
+        }
+
+        .brand.samsung img {
+            height: 38px;
+        }
+
+        section {
+            margin-top: 28px;
+            padding: 32px;
+            border: 1px solid rgba(96, 165, 250, 0.18);
+            border-radius: 18px;
+            background: rgba(8, 18, 42, 0.94);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+        }
+
+        h2 {
+            margin: 0 0 20px;
+            color: #ffffff;
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+
+        li {
+            min-height: 72px;
+            display: grid;
+            place-items: center;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-weight: 700;
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        li:hover {
+            transform: translateY(-3px);
+            background: rgba(96, 165, 250, 0.22);
+        }
+
+        li.media-player {
+            background:
+                linear-gradient(rgba(23, 37, 84, 0.45), rgba(23, 37, 84, 0.75)),
+                url("https://upload.wikimedia.org/wikipedia/commons/8/8d/Mp3_Player_Blue.jpg") center 42% / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        li.media-player:hover {
+            background:
+                linear-gradient(rgba(37, 99, 235, 0.35), rgba(23, 37, 84, 0.68)),
+                url("https://upload.wikimedia.org/wikipedia/commons/8/8d/Mp3_Player_Blue.jpg") center 42% / cover;
+        }
+
+        li.power-bank {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.18)),
+                url("itel-powerbank-2.webp") center 58% / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.power-bank:hover {
+            background:
+                linear-gradient(rgba(34, 197, 94, 0.04), rgba(15, 23, 42, 0.12)),
+                url("itel-powerbank-2.webp") center 58% / cover;
+        }
+
+        li.phones {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.05), rgba(15, 23, 42, 0.18)),
+                url("iphone-17-pro-max.png") center 45% / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.phones:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.03), rgba(15, 23, 42, 0.12)),
+                url("iphone-17-pro-max.png") center 45% / cover;
+        }
+
+        li.headphones {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.28)),
+                url("jbl-live-770nc.png") center / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.headphones:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.16)),
+                url("jbl-live-770nc.png") center / cover;
+        }
+
+        li.laptops {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.24)),
+                url("hp-laptop.png") center / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.laptops:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.14)),
+                url("hp-laptop.png") center / cover;
+        }
+
+        li.tripod {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.24)),
+                url("tripod-ring-light.jpg") center 48% / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.tripod:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.14)),
+                url("tripod-ring-light.jpg") center 48% / cover;
+        }
+
+        li.earpods {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.24)),
+                url("samsung-galaxy-buds.jpg") center / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.earpods:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.14)),
+                url("samsung-galaxy-buds.jpg") center / cover;
+        }
+
+        li.screen-guards {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.24)),
+                url("packaged-screen-guard.jpg") center / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.screen-guards:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.14)),
+                url("packaged-screen-guard.jpg") center / cover;
+        }
+
+        li.phone-pouches {
+            background:
+                linear-gradient(rgba(15, 23, 42, 0.08), rgba(15, 23, 42, 0.24)),
+                url("iphone-17-pouch.jpg") center / cover;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+        }
+
+        li.phone-pouches:hover {
+            background:
+                linear-gradient(rgba(96, 165, 250, 0.04), rgba(15, 23, 42, 0.14)),
+                url("iphone-17-pouch.jpg") center / cover;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding: 18px;
+            border-top: 1px solid rgba(96, 165, 250, 0.18);
+            color: #dbeafe;
+            font-size: 1rem;
+        }
+
+        footer a {
+            color: #93c5fd;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .hero,
+            section {
+                padding: 28px 20px;
+            }
+
+            ul {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            li.media-player {
+                grid-column: span 1;
+            }
+
+            li.power-bank {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 420px) {
+            ul {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <header class="hero">
+            <h1>Tobis Telecommunication</h1>
+            <div class="brand-logos" aria-label="Available phone brands">
+                <span class="brand samsung"><img src="samsung-logo.svg" alt="Samsung"></span>
+                <span class="brand apple"><img src="apple-logo.svg" alt="Apple"></span>
+                <span class="brand tecno"><img src="tecno-logo.png" alt="TECNO"></span>
+                <span class="brand infinix"><img src="infinix-logo.png" alt="Infinix"></span>
+            </div>
+            <p>Dealers on all kind of mobile devices and phone accessories</p>
+        </header>
+        <section>
+            <h2>Services We Offer</h2>
+            <ul>
+                <li class="phone-pouches">Phone pouches</li>
+                <li class="power-bank">Power banks</li>
+                <li class="media-player">Media players</li>
+                <li class="screen-guards">Screen guards</li>
+                <li class="headphones">Headphones</li>
+                <li class="phones">Phones</li>
+                <li class="earpods">Earpods</li>
+                <li class="tripod">Tripod stands</li>
+                <li class="laptops">Laptops</li>
+            </ul>
+        </section>
+        <footer>
+            Email: <a href="mailto:tobiscommunication@gmail.com">tobiscommunication@gmail.com</a>
+        </footer>
+    </main>
+</body>
+</html>
