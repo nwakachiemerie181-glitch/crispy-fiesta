@@ -295,27 +295,114 @@
         }
 
         @media (max-width: 640px) {
+            body {
+                display: block;
+                background-attachment: scroll;
+            }
+
+            main {
+                width: calc(100% - 24px);
+                margin: 18px auto;
+            }
+
             .hero,
             section {
-                padding: 28px 20px;
+                padding: 30px 18px;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: clamp(1.75rem, 8vw, 3rem);
+            }
+
+            p {
+                font-size: clamp(0.95rem, 3.8vw, 1.1rem);
+            }
+
+            .brand-logos {
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .brand {
+                min-width: 106px;
+                height: 50px;
+                padding: 8px 12px;
+            }
+
+            .brand img {
+                max-width: 124px;
+                height: 28px;
+            }
+
+            .brand.apple img {
+                height: 30px;
+            }
+
+            .brand.samsung img {
+                height: 32px;
+            }
+
+            section {
+                margin-top: 16px;
+            }
+
+            h2 {
+                margin-bottom: 16px;
             }
 
             ul {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
 
-            li.media-player {
-                grid-column: span 1;
+            li {
+                min-height: 96px;
+                padding: 10px 6px;
+                border-radius: 12px;
+                font-size: 0.9rem;
+                text-align: center;
             }
 
-            li.power-bank {
-                grid-column: span 1;
+            .whatsapp-order {
+                display: flex;
+                width: min(100%, 360px);
+                min-height: 52px;
+                margin: 20px auto 0;
+                padding: 14px 18px;
+            }
+
+            footer {
+                margin-top: 20px;
+                padding: 16px 8px;
+                overflow-wrap: anywhere;
             }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 360px) {
+            main {
+                width: calc(100% - 20px);
+            }
+
+            .hero,
+            section {
+                padding: 24px 12px;
+            }
+
+            .brand-logos {
+                gap: 8px;
+            }
+
+            .brand {
+                min-width: 100px;
+            }
+
             ul {
-                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            li {
+                font-size: 0.85rem;
             }
         }
 
